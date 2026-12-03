@@ -1,0 +1,27 @@
+/* RESET.CSS — базовый сброс и общие правила */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input { font: inherit; }
+
+button { cursor: pointer; }
+
+img,
+canvas,
+svg { display: block; max-width: 100%; }
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #51f6ff;
+  outline-offset: 3px;
+}

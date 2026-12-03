@@ -1,0 +1,8 @@
+/* FONTS.CSS — подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-display: 'Orbitron', sans-serif;
+  --font-interface: 'Rajdhani', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}

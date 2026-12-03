@@ -1,0 +1,84 @@
+/* STYLE.CSS — цветовая система, компоненты и адаптивная сетка */
+:root{
+  --bg:#10091d;--panel:#1b102b;--panel2:#241438;--line:#49305f;
+  --pink:#ff3bd4;--cyan:#51f6ff;--violet:#a879ff;
+  --text:#f6efff;--muted:#a897ba;--green:#9cffc7;
+}
+
+body{min-height:100vh;background:
+  radial-gradient(ellipse at 15% 0%,#422052 0,transparent 36%),
+  radial-gradient(ellipse at 90% 30%,#102d45 0,transparent 30%),var(--bg);
+  color:var(--text);font-family:'Rajdhani',sans-serif;padding:26px}
+
+
+.app{max-width:1180px;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  color:var(--muted);font:11px 'DM Mono',monospace;letter-spacing:1.5px}
+.live{color:var(--green)}.live:before{content:"";display:inline-block;width:7px;height:7px;
+  border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:8px}
+header{text-align:center;padding:25px 0 28px}
+.logo{font:800 clamp(32px,6vw,58px) Orbitron,sans-serif;letter-spacing:.13em;
+  color:#fff;text-shadow:0 0 9px var(--pink),0 0 28px #ff3bd477}
+.subtitle{margin:10px 0 0;color:var(--cyan);font:11px 'DM Mono',monospace;letter-spacing:.28em}
+.intro{max-width:650px;margin:17px auto 0;color:#c5b6d5;font-size:16px;line-height:1.45}
+.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:16px}
+.panel{background:linear-gradient(145deg,#241438eF,#160e25f5);border:1px solid var(--line);
+  border-radius:14px;padding:19px;box-shadow:0 12px 40px #0005,inset 0 1px #ffffff08}
+.panel.wide{grid-column:1/-1}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow{font:11px 'DM Mono',monospace;color:var(--cyan);letter-spacing:1.7px}
+.tag{border:1px solid #6b4c82;border-radius:20px;padding:5px 9px;color:#c6a9df;
+  font:9px 'DM Mono',monospace;letter-spacing:1px}
+.wave-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wave{background:#140d20;border:1px solid #49345d;border-radius:9px;color:#c7b7d7;
+  min-height:73px;padding:9px 5px;font:10px 'DM Mono',monospace;transition:.2s}
+.wave .glyph{display:block;color:var(--cyan);font-size:24px;margin-bottom:5px}
+.wave.active{border-color:var(--pink);color:white;box-shadow:0 0 16px #ff3bd444,inset 0 0 15px #ff3bd411}
+.wave.active .glyph{color:var(--pink);text-shadow:0 0 12px var(--pink)}
+.knob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.knob-wrap{text-align:center;min-width:0}
+.knob{--angle:0deg;width:66px;height:66px;margin:0 auto 9px;border-radius:50%;
+  position:relative;background:conic-gradient(from 225deg,var(--pink),var(--cyan) 250deg,#463354 251deg);
+  display:grid;place-items:center;box-shadow:0 0 15px #0008}
+.knob:before{content:"";position:absolute;inset:5px;border-radius:50%;
+  background:linear-gradient(145deg,#39244c,#120b1d);border:1px solid #76578d}
+.knob:after{content:"";position:absolute;top:7px;left:calc(50% - 1.5px);height:17px;width:3px;
+  border-radius:3px;background:var(--cyan);transform-origin:1.5px 26px;transform:rotate(var(--angle));z-index:1}
+.knob input{position:absolute;inset:-5px;width:76px;height:76px;opacity:0;cursor:ns-resize;z-index:2}
+.knob-label{font:9px 'DM Mono',monospace;color:#c9b8d9;letter-spacing:.5px}
+.knob-value{font:11px 'DM Mono',monospace;color:var(--cyan);margin-top:5px}
+.filter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:250px}
+.scope{width:100%;height:155px;display:block;background:#0d0916;border:1px solid #49345d;border-radius:9px}
+.scope-meta{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);
+  font:10px 'DM Mono',monospace}
+.keyboard-shell{overflow-x:auto;padding:8px 4px 14px}
+.keyboard{position:relative;display:flex;width:max-content;height:205px;touch-action:none;user-select:none}
+.white-key{position:relative;width:58px;height:200px;background:linear-gradient(90deg,#c8bfd1,#fff 18%,#f4eff9 82%,#c4b9ce);
+  border:1px solid #a99bb5;border-radius:0 0 7px 7px;box-shadow:0 5px 8px #0008;z-index:1}
+.white-key:after{content:attr(data-note);position:absolute;bottom:9px;left:0;right:0;text-align:center;
+  color:#645673;font:10px 'DM Mono',monospace}
+.white-key.active{background:linear-gradient(#fff,#ffc9f4);box-shadow:inset 0 -12px 24px #ff3bd477,0 0 18px var(--pink)}
+.black-key{position:absolute;top:0;width:35px;height:123px;z-index:3;transform:translateX(-50%);
+  border:1px solid #705781;border-radius:0 0 5px 5px;background:linear-gradient(90deg,#080611,#34213e 55%,#090611);
+  box-shadow:0 6px 9px #000a}
+.black-key:after{content:attr(data-note);position:absolute;bottom:8px;left:0;right:0;text-align:center;
+  color:#c1a9d2;font:8px 'DM Mono',monospace}
+.black-key.active{background:linear-gradient(#6c225e,#ff3bd4);box-shadow:0 0 18px var(--pink)}
+.transport{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid #5b4770;background:#160d24;color:#d9c9e8;border-radius:8px;padding:11px 15px;
+  font:10px 'DM Mono',monospace;letter-spacing:1px;transition:.2s}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 13px #51f6ff33}
+.btn.primary{border-color:var(--pink);background:linear-gradient(100deg,#6e245f,#39245f);color:#fff}
+.btn.primary:hover{box-shadow:0 0 18px #ff3bd466}
+.btn.random{border-color:var(--cyan);color:var(--cyan)}
+.status{margin-top:13px;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:1px}
+.status strong{color:var(--green);font-weight:500}
+.progress{height:4px;background:#332342;border-radius:8px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .15s}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.next-item{padding:12px;border:1px dashed #604879;border-radius:9px;color:#aa98bc;font-size:13px}
+.next-item b{display:block;color:#e5d7f0;font:10px 'DM Mono',monospace;margin-bottom:5px}
+.footer{text-align:center;padding:20px;color:#78658d;font:9px 'DM Mono',monospace;letter-spacing:2px}
+@media(max-width:800px){body{padding:14px}.layout{grid-template-columns:1fr}.panel.wide{grid-column:auto}.intro{font-size:14px}}
+@media(max-width:430px){.knob-grid{grid-template-columns:repeat(2,1fr)}.wave-grid{grid-template-columns:repeat(2,1fr)}
+  .topline{font-size:9px}.logo{letter-spacing:.07em}.next{grid-template-columns:1fr}}

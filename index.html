@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEON SYNTH — Prototype 01</title>
+<link rel="stylesheet" href="./stylesheets/reset.css">
+<link rel="stylesheet" href="./stylesheets/fonts.css">
+<link rel="stylesheet" href="./stylesheets/style.css">
+<link rel="stylesheet" href="./stylesheets/animation.css">
+</head>
+<body>
+<main class="app">
+  <div class="topline"><span>INDEPENDENT SOUND EXPERIMENT / 2026</span><span class="live">PROTOTYPE ONLINE</span></div>
+  <header>
+    <h1 class="logo">NEON SYNTH</h1>
+    <p class="subtitle">SOUND LAB // RETRO-FUTURE INTERFACE</p>
+    <p class="intro">Интерактивная звуковая лаборатория, в которой я исследую, как форма волны, тембр и движение звука превращаются в музыкальное высказывание.</p>
+  </header>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><span class="eyebrow">01 / OSCILLATOR</span><span class="tag">DUAL VOICE ENGINE</span></div>
+      <div class="wave-grid">
+        <button class="wave active" data-wave="sine"><span class="glyph">∿</span>SINE</button>
+        <button class="wave" data-wave="square"><span class="glyph">⊓</span>SQUARE</button>
+        <button class="wave" data-wave="sawtooth"><span class="glyph">⋰</span>SAWTOOTH</button>
+        <button class="wave" data-wave="triangle"><span class="glyph">△</span>TRIANGLE</button>
+      </div>
+      <p class="status">TWO DETUNED OSCILLATORS CREATE A WIDER, RICHER TONE</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><span class="eyebrow">02 / FILTER</span><span class="tag">TONE SHAPING</span></div>
+      <div class="filter-grid" id="filters"></div>
+      <p class="status">CUTOFF CHANGES THE BRIGHTNESS · RESONANCE ADDS EMPHASIS</p>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head"><span class="eyebrow">03 / ENVELOPE</span><span class="tag">ADSR CONTROL</span></div>
+      <div class="knob-grid" id="adsr"></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head"><span class="eyebrow">04 / LIVE OSCILLOSCOPE</span><span class="tag">REAL-TIME SIGNAL</span></div>
+      <canvas class="scope" id="scope"></canvas>
+      <div class="scope-meta"><span>◉ AUDIO OUTPUT</span><span id="freq">WAITING FOR NOTE</span><span>CH 01 / 02</span></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head"><span class="eyebrow">05 / PERFORMANCE KEYBOARD</span><span class="tag">TWO OCTAVES</span></div>
+      <div class="keyboard-shell"><div class="keyboard" id="keyboard"></div></div>
+      <div class="scope-meta"><span>CLICK & HOLD TO PLAY</span><span>POLYPHONY ENABLED</span><span>48–71 MIDI</span></div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head"><span class="eyebrow">06 / GENERATIVE MODULE</span><span class="tag">RANDOM PHRASE + SMOOTH FILTER MOTION</span></div>
+      <div class="transport">
+        <button class="btn primary" id="play">▶ PLAY RANDOM PHRASE</button>
+        <button class="btn random" id="variation">✳ NEW VARIATION</button>
+        <button class="btn" id="stop">■ STOP</button>
+      </div>
+      <div class="progress"><span id="progress"></span></div>
+      <div class="status" id="status">SYSTEM READY <strong>●</strong> PLAY A NOTE OR GENERATE A PHRASE</div>
+    </section>
+
+    <section class="panel wide">
+      <div class="panel-head"><span class="eyebrow">07 / NEXT DEVELOPMENT STAGE</span><span class="tag">PLANNED FEATURES</span></div>
+      <div class="next">
+        <div class="next-item"><b>01 — SEQUENCER</b>Пошаговое создание и редактирование собственной мелодии.</div>
+        <div class="next-item"><b>02 — RECORD / EXPORT</b>Запись исполнения и сохранение аудиофайла.</div>
+        <div class="next-item"><b>03 — SOUND DESIGN</b>Эффекты Delay, Reverb и сохранение пресетов.</div>
+      </div>
+    </section>
+  </div>
+  <footer class="footer">NEON SYNTH / INTERMEDIATE PRESENTATION BUILD / 01</footer>
+</main>
+
+<script src="./script.js" defer></script>
+</body>
+</html>

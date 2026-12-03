@@ -1,0 +1,47 @@
+/* ANIMATION.CSS — неоновые эффекты и движение интерфейса */
+.logo {
+  animation: logo-breathe 4s ease-in-out infinite alternate;
+}
+
+.live:before {
+  animation: status-pulse 1.8s ease-in-out infinite;
+}
+
+.wave.active .glyph {
+  animation: neon-flicker 2.8s ease-in-out infinite;
+}
+
+.btn.primary {
+  animation: button-glow 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes logo-breathe {
+  from { text-shadow: 0 0 8px #ff3bd4, 0 0 20px #ff3bd455; }
+  to   { text-shadow: 0 0 13px #ff3bd4, 0 0 34px #ff3bd499, 0 0 48px #51f6ff22; }
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: .65; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes neon-flicker {
+  0%, 100% { filter: drop-shadow(0 0 3px #ff3bd4); }
+  50% { filter: drop-shadow(0 0 9px #ff3bd4); }
+}
+
+@keyframes button-glow {
+  from { box-shadow: 0 0 5px #ff3bd422; }
+  to { box-shadow: 0 0 16px #ff3bd455; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
